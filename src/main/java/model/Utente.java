@@ -27,3 +27,5 @@ public class Utente {
         return login;
     }
 }
+
+///TEST CONNESSIONE
