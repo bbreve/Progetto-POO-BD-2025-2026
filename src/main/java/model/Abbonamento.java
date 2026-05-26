@@ -23,6 +23,18 @@ public class Abbonamento {
         return this.stato == StatoAbbonamento.ATTIVO && (dataFine == null || dataFine.isAfter(LocalDate.now()));
     }
 
+    public double getPrezzoMensile() {
+        return tipo.getPrezzoMensile();
+    }
+
+    public int getMaxProfili() {
+        return tipo.getMaxProfili();
+    }
+
+    public int getMaxVisualizzazioniGiornaliere() {
+        return tipo.getMaxVisualizzazioniGiornaliere();
+    }
+
 
     // Getters and Setters
     public int getIdAbbonamento() {

@@ -5,25 +5,25 @@ import java.util.List;
 
 public class Profilo {
     private int idProfilo;
-    private String nome;
+    private String nickname;
     private String avatar;
     private TipoProfilo tipo;
     private List<Visualizzazione> visualizzazioni = new ArrayList<>();
     private List<Valutazione> valutazioni = new ArrayList<>();
 
-    public Profilo(int idProfilo, String nome, String avatar, TipoProfilo tipo) {
+    public Profilo(int idProfilo, String nickname, String avatar, TipoProfilo tipo) {
         this.idProfilo = idProfilo;
-        this.nome = nome;
+        this.nickname = nickname;
         this.avatar = avatar;
         this.tipo = tipo;
     }
 // funzione
 
     public boolean puoVisualizzare(Contenuto contenuto) {
-        if (this.tipo == TipoProfilo.BAMBINO) {
-            return contenuto.getRatingEta() == RatingEta.TUTTI || contenuto.getRatingEta() == RatingEta.ETA_9_PLUS;
+        if (tipo == TipoProfilo.ADULTO) {
+            return true;
         }
-        return true; // Adulto può vedere tutto
+        return contenuto.getRatingEta().isAdattoABambino();
     }
 
     // Getters and Setters
@@ -35,12 +35,12 @@ public class Profilo {
         this.idProfilo = idProfilo;
     }
 
-    public String getNome() {
-        return nome;
+    public String getNickname() {
+        return nickname;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setNickname(String nickname) {
+        this.nickname = nickname;
     }
 
     public String getAvatar() {
